@@ -47,7 +47,12 @@ export function OwnerAuthModal({
     setStatusLoading(true);
 
     void fetch('/api/owner/status')
-      .then((res) => res.json() as Promise<OwnerStatusResponse>)
+      .then(async (res) => {
+        if (!res.ok) {
+          throw new Error('Status check failed');
+        }
+        return (await res.json()) as OwnerStatusResponse;
+      })
       .then((data) => {
         setEnvConfigured(Boolean(data.configured));
         setClaimed(Boolean(data.claimed));
@@ -55,6 +60,7 @@ export function OwnerAuthModal({
       .catch(() => {
         setEnvConfigured(false);
         setClaimed(false);
+        setErrorMsg('Unable to reach server for verification. Please try again.');
       })
       .finally(() => {
         setStatusLoading(false);
