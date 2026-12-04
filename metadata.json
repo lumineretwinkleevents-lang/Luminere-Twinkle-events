@@ -1,0 +1,8 @@
+{
+  "name": "Lumière Twinkle Events",
+  "description": "3D celebration atelier for bespoke birthday parties, custom event photo gallery, and instant WhatsApp booking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
